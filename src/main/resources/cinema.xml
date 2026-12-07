@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cinema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="cinema.xsd"
+        nom="Cine Carthage">
+
+    <films>
+        <film id="F001" enPromotion="true">
+            <titre>Inception</titre>
+            <genre>Science-fiction</genre>
+            <annee>2010</annee>
+            <duree>148</duree>
+            <realisateur>Christopher Nolan</realisateur>
+            <note>8.8</note>
+            <prix devise="TND">12.50</prix>
+        </film>
+        <film id="F002" enPromotion="false">
+            <titre>Le Parrain</titre>
+            <genre>Drame</genre>
+            <annee>1972</annee>
+            <duree>175</duree>
+            <realisateur>Francis Ford Coppola</realisateur>
+            <note>9.2</note>
+            <prix devise="TND">10.00</prix>
+        </film>
+        <film id="F003" enPromotion="true">
+            <titre>Interstellar</titre>
+            <genre>Science-fiction</genre>
+            <annee>2014</annee>
+            <duree>169</duree>
+            <realisateur>Christopher Nolan</realisateur>
+            <note>8.6</note>
+            <prix devise="TND">15.00</prix>
+        </film>
+        <film id="F004" enPromotion="false">
+            <titre>Amelie Poulain</titre>
+            <genre>Comedie</genre>
+            <annee>2001</annee>
+            <duree>122</duree>
+            <realisateur>Jean-Pierre Jeunet</realisateur>
+            <note>8.3</note>
+            <prix devise="TND">9.00</prix>
+        </film>
+    </films>
+
+    <salles>
+        <salle numero="1" capacite="120"/>
+        <salle numero="2" capacite="80"/>
+    </salles>
+
+    <seances>
+        <seance filmRef="F001" salleRef="1">
+            <date>2025-11-10</date>
+            <heure>18:00</heure>
+        </seance>
+        <seance filmRef="F003" salleRef="1">
+            <date>2025-11-10</date>
+            <heure>21:00</heure>
+        </seance>
+        <seance filmRef="F002" salleRef="2">
+            <date>2025-11-11</date>
+            <heure>20:00</heure>
+        </seance>
+    </seances>
+
+    <utilisateurs>
+        <utilisateur id="U001" actif="true">
+            <nom>Ben Salah</nom>
+            <prenom>Sami</prenom>
+            <email>sami.bensalah@example.com</email>
+        </utilisateur>
+        <utilisateur id="U002" actif="false">
+            <nom>Trabelsi</nom>
+            <prenom>Leila</prenom>
+            <email>leila.trabelsi@example.com</email>
+        </utilisateur>
+        <utilisateur id="U003" actif="true">
+            <nom>Gharbi</nom>
+            <prenom>Youssef</prenom>
+            <email>youssef.gharbi@example.com</email>
+        </utilisateur>
+    </utilisateurs>
+</cinema>

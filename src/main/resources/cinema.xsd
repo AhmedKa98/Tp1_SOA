@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+    <!-- Types simples -->
+    <xs:simpleType name="IdFilm">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="F[0-9]{3}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="IdUtilisateur">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="U[0-9]{3}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Note">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="0"/>
+            <xs:maxInclusive value="10"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Heure">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="([01][0-9]|2[0-3]):[0-5][0-9]"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Types complexes -->
+    <xs:complexType name="PrixType">
+        <xs:simpleContent>
+            <xs:extension base="xs:decimal">
+                <xs:attribute name="devise" type="xs:string" use="required"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <xs:complexType name="FilmType">
+        <xs:sequence>
+            <xs:element name="titre" type="xs:string"/>
+            <xs:element name="genre" type="xs:string"/>
+            <xs:element name="annee" type="xs:gYear"/>
+            <xs:element name="duree" type="xs:positiveInteger"/>
+            <xs:element name="realisateur" type="xs:string"/>
+            <xs:element name="note" type="Note"/>
+            <xs:element name="prix" type="PrixType"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="IdFilm" use="required"/>
+        <xs:attribute name="enPromotion" type="xs:boolean" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="SalleType">
+        <xs:attribute name="numero" type="xs:positiveInteger" use="required"/>
+        <xs:attribute name="capacite" type="xs:positiveInteger" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="SeanceType">
+        <xs:sequence>
+            <xs:element name="date" type="xs:date"/>
+            <xs:element name="heure" type="Heure"/>
+        </xs:sequence>
+        <xs:attribute name="filmRef" type="IdFilm" use="required"/>
+        <xs:attribute name="salleRef" type="xs:positiveInteger" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="UtilisateurType">
+        <xs:sequence>
+            <xs:element name="nom" type="xs:string"/>
+            <xs:element name="prenom" type="xs:string"/>
+            <xs:element name="email" type="xs:string"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="IdUtilisateur" use="required"/>
+        <xs:attribute name="actif" type="xs:boolean" use="required"/>
+    </xs:complexType>
+
+    <!-- Element racine -->
+    <xs:element name="cinema">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="films">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="film" type="FilmType" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="salles">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="salle" type="SalleType" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="seances">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="seance" type="SeanceType" minOccurs="0" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="utilisateurs">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="utilisateur" type="UtilisateurType" minOccurs="0" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+            <xs:attribute name="nom" type="xs:string" use="required"/>
+        </xs:complexType>
+
+        <!-- Cles et references -->
+        <xs:key name="filmKey">
+            <xs:selector xpath="films/film"/>
+            <xs:field xpath="@id"/>
+        </xs:key>
+        <xs:key name="salleKey">
+            <xs:selector xpath="salles/salle"/>
+            <xs:field xpath="@numero"/>
+        </xs:key>
+        <xs:keyref name="seanceFilmRef" refer="filmKey">
+            <xs:selector xpath="seances/seance"/>
+            <xs:field xpath="@filmRef"/>
+        </xs:keyref>
+        <xs:keyref name="seanceSalleRef" refer="salleKey">
+            <xs:selector xpath="seances/seance"/>
+            <xs:field xpath="@salleRef"/>
+        </xs:keyref>
+    </xs:element>
+</xs:schema>
